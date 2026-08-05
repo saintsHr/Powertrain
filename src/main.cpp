@@ -1,7 +1,9 @@
-#include "pedals.hpp"
+#include "car.hpp"
+
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_keyboard.h>
 #include <SDL3/SDL_keycode.h>
+#include <cmath>
 #include <imgui.h>
 #include <imgui_impl_sdl3.h>
 #include <imgui_impl_sdlrenderer3.h>
@@ -38,7 +40,7 @@ int main() {
 	bool running = true;
 
 	// simulation data
-	Pedals pedals;
+	Car car;
 
 	// main window loop
 	while (running) {
@@ -52,11 +54,11 @@ int main() {
 		// input
 		const bool *key_states = SDL_GetKeyboardState(NULL);
 
-		pedals.setTargetThrottle(key_states[SDL_SCANCODE_T] ? 1.0f : 0.0f);
-		pedals.setTargetBrake(key_states[SDL_SCANCODE_B] ? 1.0f : 0.0f);
-		pedals.setTargetClutch(key_states[SDL_SCANCODE_C] ? 1.0f : 0.0f);
+		car.pedals.setTargetThrottle(key_states[SDL_SCANCODE_T] ? 1.0f : 0.0f);
+		car.pedals.setTargetBrake(key_states[SDL_SCANCODE_B] ? 1.0f : 0.0f);
+		car.pedals.setTargetClutch(key_states[SDL_SCANCODE_C] ? 1.0f : 0.0f);
 
-		pedals.update(dt);
+		car.update(dt);
 
 		// begin frame
 		ImGui_ImplSDLRenderer3_NewFrame();
@@ -71,15 +73,35 @@ int main() {
 			nullptr,
 			ImGuiWindowFlags_NoMove |
 			ImGuiWindowFlags_NoResize |
-			ImGuiWindowFlags_NoCollapse
+			ImGuiWindowFlags_NoCollapse |
+			ImGuiWindowFlags_NoFocusOnAppearing
 		);
 
 		ImGui::Text("Throttle");
-		ImGui::ProgressBar(pedals.getThrottle(), ImVec2(90, 15), "");
+		ImGui::ProgressBar(car.pedals.getThrottle(), ImVec2(90, 15), "");
 		ImGui::Text("Brake");
-		ImGui::ProgressBar(pedals.getBrake(), ImVec2(90, 15), "");
+		ImGui::ProgressBar(car.pedals.getBrake(), ImVec2(90, 15), "");
 		ImGui::Text("Clutch");
-		ImGui::ProgressBar(pedals.getClutch(), ImVec2(90, 15), "");
+		ImGui::ProgressBar(car.pedals.getClutch(), ImVec2(90, 15), "");
+
+		ImGui::End();
+
+		ImGui::SetNextWindowPos(ImVec2(570, 10), ImGuiCond_Always);
+		ImGui::SetNextWindowSize(ImVec2(220, 50), ImGuiCond_Always);
+
+		ImGui::Begin(
+			"Intake",
+			nullptr,
+			ImGuiWindowFlags_NoMove |
+			ImGuiWindowFlags_NoResize |
+			ImGuiWindowFlags_NoCollapse |
+			ImGuiWindowFlags_NoFocusOnAppearing
+		);
+
+		ImGui::Text(
+			"Throttle Body Opening: %d %%",
+			(int)std::lround(car.engine.throttleBody.getOpening() * 100.0f)
+		);
 
 		ImGui::End();
 

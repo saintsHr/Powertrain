@@ -11,7 +11,12 @@ find_package(imgui REQUIRED)
 
 set(SOURCES
 	src/main.cpp
+
+	src/car.cpp
+
 	src/pedals.cpp
+	src/engine.cpp
+	src/intake.cpp
 )
 
 set(INCLUDES
