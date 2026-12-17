@@ -1,9 +1,13 @@
-#include "car.hpp"
+#include "powertrain/car.hpp"
 
-void Car::update(float dt) {
+namespace Powertrain {
+
+void Car::update(double dt) {
     pedals.update(dt);
 
     engine.throttleBody.setOpeningTarget(pedals.getThrottle());
 
     engine.update(dt);
+}
+
 }

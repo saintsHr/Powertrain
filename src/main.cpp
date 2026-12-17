@@ -1,4 +1,4 @@
-#include "car.hpp"
+#include "powertrain/car.hpp"
 
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_keyboard.h>
@@ -11,22 +11,18 @@
 constexpr float dt = 1.0f / 60.0f;
 
 int main() {
-	// inits SDL3
 	if (!SDL_Init(SDL_INIT_VIDEO)) return 1;
 
-	// creates window
 	SDL_Window* window = SDL_CreateWindow(
-		"powertrain",
+		"Powertrain",
 		800, 600,
 		0
 	);
 	if (window == nullptr) return 1;
 
-	// creates renderer
 	SDL_Renderer* renderer = SDL_CreateRenderer(window, NULL);
 	if (renderer == nullptr) return 1;
 
-	// inits Dear ImGui
 	ImGui::CreateContext();
 
 	if (!ImGui_ImplSDL3_InitForSDLRenderer(window, renderer)) return 1;
@@ -35,23 +31,18 @@ int main() {
 	ImGuiIO& io = ImGui::GetIO();
 	io.IniFilename = nullptr;
 
-	// window handling data
 	SDL_Event event;
 	bool running = true;
 
-	// simulation data
-	Car car;
+	Powertrain::Car car;
 
-	// main window loop
 	while (running) {
-		// events poll
 		while (SDL_PollEvent(&event)) {
 			ImGui_ImplSDL3_ProcessEvent(&event);
 
 			if (event.type == SDL_EVENT_QUIT) running = false;
 		}
 
-		// input
 		const bool *key_states = SDL_GetKeyboardState(NULL);
 
 		car.pedals.setTargetThrottle(key_states[SDL_SCANCODE_T] ? 1.0f : 0.0f);
@@ -60,7 +51,6 @@ int main() {
 
 		car.update(dt);
 
-		// begin frame
 		ImGui_ImplSDLRenderer3_NewFrame();
 		ImGui_ImplSDL3_NewFrame();
 		ImGui::NewFrame();
@@ -95,7 +85,8 @@ int main() {
 			ImGuiWindowFlags_NoMove |
 			ImGuiWindowFlags_NoResize |
 			ImGuiWindowFlags_NoCollapse |
-			ImGuiWindowFlags_NoFocusOnAppearing
+			ImGuiWindowFlags_NoFocusOnAppearing |
+			ImGuiWindowFlags_NoBringToFrontOnFocus
 		);
 
 		ImGui::Text(
@@ -105,7 +96,6 @@ int main() {
 
 		ImGui::End();
 
-		// end frame
 		ImGui::Render();
 		SDL_SetRenderDrawColor(renderer, 20, 20, 20, 255);
 		SDL_RenderClear(renderer);
@@ -113,7 +103,6 @@ int main() {
 		SDL_RenderPresent(renderer);
 	}
 
-	// cleanup
 	ImGui_ImplSDLRenderer3_Shutdown();
 	ImGui_ImplSDL3_Shutdown();
 	ImGui::DestroyContext();
