@@ -1,4 +1,5 @@
 #include "powertrain/cabin/pedals.hpp"
+#include "powertrain/car.hpp"
 #include <algorithm>
 
 namespace Powertrain::Cabin {
@@ -15,7 +16,7 @@ void Pedals::setTargetClutch(double target) {
 	clutch_target_ = std::clamp(target, 0.0, 1.0);
 }
 
-void Pedals::update(double dt) {
+void Pedals::update(Car& car, double dt) {
 	throttle_ = std::clamp(throttle_, 0.0, 1.0);
 	brake_ = std::clamp(brake_, 0.0, 1.0);
 	clutch_ = std::clamp(clutch_, 0.0, 1.0);

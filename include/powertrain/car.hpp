@@ -1,6 +1,6 @@
 #pragma once
 
-#include "engine.hpp"
+#include "powertrain/engine.hpp"
 #include "powertrain/cabin/pedals.hpp"
 
 namespace Powertrain {

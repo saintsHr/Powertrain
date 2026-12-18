@@ -1,19 +1,25 @@
 #pragma once
 
+namespace Powertrain {
+
+class Car;
+
+}
+
 namespace Powertrain::Intake {
 
 class ThrottleBody {
 public:
-	double minimumOpening = 0.03;
+	double minimumOpening = 0.06; // 0.00 -> 1.00 (0% -> 100%)
+	double opening = minimumOpening;  // 0.00 -> 1.00 (0% -> 100%)
 	double response = 1.2;
+	double diameter = 40.0; // mm
 
-	void setOpeningTarget(double opening);
-	double getOpening();
+	double getMaxFlow();
 
-	void update(double dt);
+	void update(Car& car, double dt);
 
 private:
-	double opening_ = minimumOpening;
 	double opening_target_ = 0.0;
 };
 

@@ -3,12 +3,15 @@
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_keyboard.h>
 #include <SDL3/SDL_keycode.h>
-#include <cmath>
 #include <imgui.h>
 #include <imgui_impl_sdl3.h>
 #include <imgui_impl_sdlrenderer3.h>
 
-constexpr float dt = 1.0f / 60.0f;
+namespace {
+
+constexpr double dt = 1.0 / 60.0;
+
+}
 
 int main() {
 	if (!SDL_Init(SDL_INIT_VIDEO)) return 1;
@@ -45,9 +48,9 @@ int main() {
 
 		const bool *key_states = SDL_GetKeyboardState(NULL);
 
-		car.pedals.setTargetThrottle(key_states[SDL_SCANCODE_T] ? 1.0f : 0.0f);
-		car.pedals.setTargetBrake(key_states[SDL_SCANCODE_B] ? 1.0f : 0.0f);
-		car.pedals.setTargetClutch(key_states[SDL_SCANCODE_C] ? 1.0f : 0.0f);
+		car.pedals.setTargetThrottle(key_states[SDL_SCANCODE_T] ? 1.0 : 0.0);
+		car.pedals.setTargetBrake(key_states[SDL_SCANCODE_B] ? 1.0 : 0.0);
+		car.pedals.setTargetClutch(key_states[SDL_SCANCODE_C] ? 1.0 : 0.0);
 
 		car.update(dt);
 
@@ -59,12 +62,12 @@ int main() {
 		ImGui::SetNextWindowSize(ImVec2(110, 140), ImGuiCond_Always);
 
 		ImGui::Begin(
-			"Inputs",
-			nullptr,
+			"Inputs", nullptr,
 			ImGuiWindowFlags_NoMove |
 			ImGuiWindowFlags_NoResize |
 			ImGuiWindowFlags_NoCollapse |
-			ImGuiWindowFlags_NoFocusOnAppearing
+			ImGuiWindowFlags_NoFocusOnAppearing |
+			ImGuiWindowFlags_NoBringToFrontOnFocus
 		);
 
 		ImGui::Text("Throttle");
@@ -77,7 +80,7 @@ int main() {
 		ImGui::End();
 
 		ImGui::SetNextWindowPos(ImVec2(570, 10), ImGuiCond_Always);
-		ImGui::SetNextWindowSize(ImVec2(220, 50), ImGuiCond_Always);
+		ImGui::SetNextWindowSize(ImVec2(220, 70), ImGuiCond_Always);
 
 		ImGui::Begin(
 			"Intake",
@@ -90,8 +93,13 @@ int main() {
 		);
 
 		ImGui::Text(
-			"Throttle Body Opening: %d %%",
-			(int)std::lround(car.engine.throttleBody.getOpening() * 100.0f)
+            "Throttle Body Opening: %.0f%%",
+            car.engine.throttleBody.opening * 100.0
+		);
+
+		ImGui::Text(
+            "Manifold Pressure: %.1f kPa",
+            car.engine.manifold.pressure / 1000.0
 		);
 
 		ImGui::End();

@@ -3,11 +3,8 @@
 namespace Powertrain {
 
 void Car::update(double dt) {
-    pedals.update(dt);
-
-    engine.throttleBody.setOpeningTarget(pedals.getThrottle());
-
-    engine.update(dt);
+    pedals.update(*this, dt);
+    engine.update(*this, dt);
 }
 
 }

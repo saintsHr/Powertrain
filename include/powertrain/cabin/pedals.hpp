@@ -1,5 +1,12 @@
 #pragma once
 
+
+namespace Powertrain {
+
+class Car;
+
+}
+
 namespace Powertrain::Cabin {
 
 class Pedals {
@@ -12,7 +19,7 @@ public:
 	void setTargetBrake(double target);
 	void setTargetClutch(double target);
 
-	void update(double dt);
+	void update(Car& car, double dt);
 
 	double getThrottle() const;
 	double getBrake() const;
